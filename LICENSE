@@ -1,0 +1,23 @@
+BatteryGuard Licensing & Open Components Notice
+
+1. BatteryGuard Application Binary (.app / .dmg)
+Copyright (c) 2026 Chandan. All rights reserved.
+The compiled BatteryGuard application is proprietary freeware/freemium software.
+You may download and use the Free edition for personal use, and evaluate Pro
+features during the 7-day trial. Purchasing a Pro license grants activation rights
+on up to 3 personal Macs (transferable via deactivation).
+
+2. Open Helper Components (`helper/` and `install.sh`)
+The bash CLI scripts and AppleSMC helper packaging in `helper/` build upon
+MIT-licensed open-source foundations from `actuallymentor/battery` and `SMCKit`:
+
+MIT License (for `helper/` and `install.sh`):
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of these helper scripts and associated documentation files, to deal in the
+Software without restriction, including without limitation the rights to use,
+copy, modify, merge, publish, distribute, sublicense, and/or sell copies,
+subject to the standard MIT disclaimer:
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

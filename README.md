@@ -1,0 +1,75 @@
+<div align="center">
+  <img src="assets/app-icon.png" alt="BatteryGuard icon" width="96" height="96">
+  <h1>BatteryGuard</h1>
+  <p><strong>Native macOS Apple Silicon Charge Limiter, Heat Guard &amp; Outage Protection</strong></p>
+  <p>
+    <a href="https://batteryguard-82e.pages.dev/"><strong>Website</strong></a> ·
+    <a href="https://github.com/Power7T/BatteryGuard/releases/latest/download/BatteryGuard-1.0.0.dmg"><strong>Download v1.0.0 (.dmg)</strong></a> ·
+    <a href="https://github.com/Power7T/BatteryGuard/issues"><strong>Report a Bug</strong></a>
+  </p>
+</div>
+
+<p align="center">
+  <img src="assets/dashboard-overview.png" alt="BatteryGuard Dashboard Overview showing 45 percent hold limit, 3-way wattage flow, cell health, sailing window slider, and active safeguards" width="820">
+</p>
+
+## About This Repository
+
+BatteryGuard is a native SwiftUI &amp; IOKit macOS utility (`macOS 14+`, Apple Silicon). Like AlDente's public repository, this repo hosts:
+* **Compiled Releases:** Download `BatteryGuard-1.0.0.dmg` from [Releases](https://github.com/Power7T/BatteryGuard/releases) or [batteryguard-82e.pages.dev](https://batteryguard-82e.pages.dev/).
+* **Open Helper Tools:** The AppleSMC wrapper &amp; shell automation daemons live in `helper/` and `install.sh`.
+* **Issues &amp; Discussions:** Bug reports, hardware feedback, and feature requests.
+
+*(The Pro licensing &amp; SwiftUI app source is closed-source; all core charge-limiting functionality works free forever in the distributed build.)*
+
+---
+
+## Features: Free vs Pro
+
+| Capability | Free | Pro (7-Day Free Trial / Lifetime) |
+| :--- | :---: | :---: |
+| **AppleSMC Charge Limit (40%–100%)** | ✅ | ✅ |
+| **Sailing Mode Hysteresis &amp; Watchdog Daemon** | ✅ | ✅ |
+| **One-Time Top Up to 100% &amp; Discharge** | ✅ | ✅ |
+| **Clamshell Keep-Awake Guard** | ✅ | ✅ |
+| **Live AC → System / Battery Wattage &amp; Health Telemetry** | ✅ | ✅ |
+| **Heat Guard Auto-Pause (&gt;= 35 °C) &amp; Threshold Control** | Status only | ✅ |
+| **Grid Outage Auto-Buffer** | Outage log | ✅ |
+| **Top-Up Auto-Resume &amp; Safe Discharge Floor** | — | ✅ |
+| **Time-Based Schedules &amp; Apple Shortcuts (`AppIntents`)** | — | ✅ |
+| **Top Energy Apps &amp; Background App Throttling (`PRIO_DARWIN_BG`)** | — | ✅ |
+| **Guided Calibration &amp; MagSafe LED Control** | — | ✅ |
+| **Activation Limit** | Unlimited Free | **Up to 3 Macs** (transferable via Deactivate) |
+
+*Start a **7-day Pro Trial (no email required)** directly inside **BatteryGuard → Dashboard → Settings &amp; Setup**.*
+
+---
+
+## Installation (Apple Silicon · macOS 14+)
+
+### 1. Install `BatteryGuard.app`
+Download [**`BatteryGuard-1.0.0.dmg`**](https://github.com/Power7T/BatteryGuard/releases/latest/download/BatteryGuard-1.0.0.dmg) and drag **`BatteryGuard.app`** to `/Applications`.
+
+Because `v1.0.0` is a direct community GitHub build without Apple's paid notarization stamp yet, macOS Gatekeeper may show *"unidentified developer"* on first launch. Clear it with either:
+* **GUI:** *System Settings → Privacy &amp; Security → Open Anyway*
+* **Terminal:**
+  ```bash
+  xattr -r -d com.apple.quarantine /Applications/BatteryGuard.app
+  ```
+
+### 2. Install the AppleSMC &amp; Watchdog Helper (one-time)
+Either click **Run Setup in Terminal** inside **BatteryGuard → Dashboard → Settings &amp; Setup**, or run:
+```bash
+curl -fsSL https://raw.githubusercontent.com/Power7T/BatteryGuard/main/install.sh | bash
+```
+*(Prompts once for your administrator password to install `/usr/local/bin/battery`, `/usr/local/bin/smc`, LaunchAgents, and passwordless `sudoers` rules.)*
+
+---
+
+## Offline Licensing &amp; Privacy
+* Zero analytics trackers.
+* Trial &amp; Pro `BGPRO-...` keys verify once against the Cloudflare Workers backend (`ES256` signature), store the signed token locally in **macOS Keychain**, and work offline afterward.
+* Each lifetime key activates on **up to 3 Macs** and can be transferred anytime with **Deactivate Mac**.
+
+## Credits
+The low-level CLI and `smc` helper build upon MIT-licensed open-source work from [`actuallymentor/battery`](https://github.com/actuallymentor/battery) and [`SMCKit`](https://github.com/beltex/SMCKit).
