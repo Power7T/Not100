@@ -1,11 +1,11 @@
 #!/bin/bash
 set -euo pipefail
 
-REPO_TARBALL="https://github.com/Power7T/BatteryGuard/archive/refs/heads/main.tar.gz"
+REPO_TARBALL="https://github.com/Power7T/Not100/archive/refs/heads/main.tar.gz"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-echo "⬇️  Downloading BatteryGuard helper package..."
+echo "⬇️  Downloading Not100 helper package..."
 curl -fsSL "$REPO_TARBALL" | tar -xz -C "$TMP_DIR"
 
 HELPER_DIR="$(find "$TMP_DIR" -maxdepth 2 -type d -name helper | head -n 1)"

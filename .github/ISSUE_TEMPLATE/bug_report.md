@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a bug or compatibility issue with BatteryGuard
+about: Report a bug or compatibility issue with Not100
 title: "[Bug]: "
 labels: bug
 ---
@@ -8,7 +8,7 @@ labels: bug
 **Mac & OS Details**
 - Mac model & chip (e.g. MacBook Pro M2):
 - macOS version:
-- BatteryGuard version (e.g. v1.0.0):
+- Not100 version (e.g. v1.0.0):
 
 **What happened?**
 Describe what you expected vs what happened.

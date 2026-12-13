@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# BatteryGuard Helper Installer (Apple Silicon macOS)
+# Not100 Helper Installer (Apple Silicon macOS)
 # Installs /usr/local/bin/battery, /usr/local/bin/smc, ~/.battery automation scripts,
 # LaunchAgents, and passwordless sudoers entry for SMC charge control.
 
@@ -19,7 +19,7 @@ if [ ! -f "$BIN_SRC/battery" ] || [ ! -f "$BIN_SRC/smc" ]; then
   exit 1
 fi
 
-echo "🔋 Installing BatteryGuard helper tools..."
+echo "🔋 Installing Not100 helper tools..."
 echo "   (Administrator password required once for /usr/local/bin & /private/etc/sudoers.d/battery)"
 
 sudo mkdir -p /usr/local/bin /private/etc/sudoers.d
@@ -44,7 +44,7 @@ if [ ! -f "$CONFIG_DIR/.temp_guard_enabled" ] && [ ! -f "$CONFIG_DIR/.temp_guard
   touch "$CONFIG_DIR/.temp_guard_enabled"
 fi
 
-# Configure passwordless sudo for SMC keys used by BatteryGuard / battery CLI
+# Configure passwordless sudo for SMC keys used by Not100 / battery CLI
 sudo /usr/local/bin/battery visudo
 
 # Write LaunchAgents using current user's $HOME
@@ -216,7 +216,7 @@ for label in com.battery.watchdog com.battery.tempguard com.battery.logger com.b
 done
 
 if /usr/bin/sudo -n /usr/local/bin/smc -k CHTE -r >/dev/null 2>&1 || /usr/bin/sudo -n /usr/local/bin/smc -k CH0B -r >/dev/null 2>&1; then
-  echo "✅ BatteryGuard helper setup complete! You can switch back to BatteryGuard."
+  echo "✅ Not100 helper setup complete! You can switch back to Not100."
 else
   echo "⚠️  Files installed, but passwordless SMC test did not pass yet. Run: sudo /usr/local/bin/battery visudo"
 fi
