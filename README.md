@@ -10,7 +10,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/dashboard-overview.png" alt="BatteryGuard Dashboard Overview showing 45 percent hold limit, 3-way wattage flow, cell health, sailing window slider, and active safeguards" width="820">
+  <img src="assets/dashboard-overview.png" alt="BatteryGuard Dashboard Overview showing 45 percent hold limit, 3-way wattage flow, cell health, sailing window slider, and active safeguards" width="860">
 </p>
 
 ## About This Repository
