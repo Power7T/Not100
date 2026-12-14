@@ -41,7 +41,7 @@
 | **Guided Calibration &amp; MagSafe LED Control** | — | ✅ |
 | **Activation Limit** | Unlimited Free | **Up to 3 Macs** (transferable via Deactivate) |
 
-*Start a **7-day Pro Trial (no email required)** directly inside **Not100 → Dashboard → Settings &amp; Setup**.*
+*Start a **7-day Pro Trial (no email required)** directly inside **Not100 → Dashboard → Settings**, or **[Buy Pro Lifetime ($15 · Up to 3 Macs) on Gumroad](https://manalimanjare.gumroad.com/l/not100)**.*
 
 ---
 
