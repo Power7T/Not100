@@ -490,23 +490,23 @@ fi
 
 # Reinstall helper
 if [[ "$action" == "reinstall" ]]; then
-	echo "This will run curl -fsSL https://raw.githubusercontent.com/Power7T/Not100/main/install.sh | bash"
+	echo "This will run curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/install.sh | bash"
 	if [[ ! "$setting" == "silent" ]]; then
 		echo "Press any key to continue"
 		read
 	fi
-	curl -fsSL https://raw.githubusercontent.com/Power7T/Not100/main/install.sh | bash
+	curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/install.sh | bash
 	exit 0
 fi
 
 # Update helper
 if [[ "$action" == "update" ]]; then
-	echo "Updating Not100 helper tools via https://raw.githubusercontent.com/Power7T/Not100/main/install.sh"
+	echo "Updating Not100 helper tools via https://raw.githubusercontent.com/not100mac/Not100/main/install.sh"
 	if [[ ! "$setting" == "silent" ]]; then
 		echo "Press any key to continue"
 		read
 	fi
-	curl -fsSL https://raw.githubusercontent.com/Power7T/Not100/main/install.sh | bash
+	curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/install.sh | bash
 	exit 0
 fi
 

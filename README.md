@@ -4,8 +4,8 @@
   <p><strong>Stop cooking your plugged-in MacBook battery at 100%. Native AppleSMC limits, Heat Guard &amp; Outage Protection.</strong></p>
   <p>
     <a href="https://not100.pages.dev/"><strong>Website</strong></a> ·
-    <a href="https://github.com/Power7T/Not100/releases/latest/download/Not100-1.0.0.dmg"><strong>Download v1.0.0 (.dmg)</strong></a> ·
-    <a href="https://github.com/Power7T/Not100/issues"><strong>Report a Bug</strong></a>
+    <a href="https://github.com/not100mac/Not100/releases/latest/download/Not100-1.0.0.dmg"><strong>Download v1.0.0 (.dmg)</strong></a> ·
+    <a href="https://github.com/not100mac/Not100/issues"><strong>Report a Bug</strong></a>
   </p>
 </div>
 
@@ -16,7 +16,7 @@
 ## About This Repository
 
 **Not100** is a native SwiftUI &amp; IOKit macOS utility (`macOS 14+`, Apple Silicon M1–M5). Following the same release structure as AlDente's public repo, this repository hosts:
-* **Compiled Releases:** Download `Not100-1.0.0.dmg` from [Releases](https://github.com/Power7T/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
+* **Compiled Releases:** Download `Not100-1.0.0.dmg` from [Releases](https://github.com/not100mac/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
 * **Open Helper Tools:** The AppleSMC wrapper &amp; shell automation daemons live in `helper/` and `install.sh`.
 * **Issues &amp; Discussions:** Bug reports, hardware feedback, and feature requests.
 
@@ -48,7 +48,7 @@
 ## Installation (Apple Silicon M1–M5 · macOS 14+)
 
 ### 1. Install `Not100.app`
-Download [**`Not100-1.0.0.dmg`**](https://github.com/Power7T/Not100/releases/latest/download/Not100-1.0.0.dmg) and drag **`Not100.app`** to `/Applications`.
+Download [**`Not100-1.0.0.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.0.0.dmg) and drag **`Not100.app`** to `/Applications`.
 
 Because `v1.0.0` is a direct community GitHub build without Apple's paid notarization stamp yet, macOS Gatekeeper may show *"unidentified developer"* on first launch. Clear it with either:
 * **GUI:** *System Settings → Privacy &amp; Security → Open Anyway*
@@ -60,7 +60,7 @@ Because `v1.0.0` is a direct community GitHub build without Apple's paid notariz
 ### 2. Install the AppleSMC &amp; Watchdog Helper (one-time)
 Either click **Run Setup in Terminal** inside **Not100 → Dashboard → Settings &amp; Setup**, or run:
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Power7T/Not100/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/install.sh | bash
 ```
 *(Prompts once for your administrator password to install `/usr/local/bin/battery`, `/usr/local/bin/smc`, LaunchAgents, and passwordless `sudoers` rules.)*
 

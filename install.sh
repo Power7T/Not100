@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-REPO_TARBALL="https://github.com/Power7T/Not100/archive/refs/heads/main.tar.gz"
+REPO_TARBALL="https://github.com/not100mac/Not100/archive/refs/heads/main.tar.gz"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
