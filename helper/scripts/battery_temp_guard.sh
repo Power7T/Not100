@@ -1,6 +1,7 @@
 #!/bin/bash
 # battery_temp_guard.sh — pauses charging if battery temp >= 35°C
 # Resumes when temp drops back to <= 33°C (hysteresis to avoid flapping)
+export PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
 
 PAUSE_FILE="$HOME/.battery/.temp_guard_paused"
 SAVED_MAINTAIN_FILE="$HOME/.battery/.temp_guard_saved_maintain"
@@ -51,7 +52,7 @@ PERCENT=$(echo "$PMSET" | grep -oE '[0-9]+%' | head -1 | tr -d '%')
 ON_AC=$(echo "$PMSET" | grep -c "AC Power" | tr -d "[:space:]" || echo 0)
 
 # Use grep -q for battery status — avoids multiline grep -c bug on that command
-BATT_STATUS=$(battery status 2>/dev/null | head -1)
+BATT_STATUS=$(/usr/local/bin/battery status 2>/dev/null | head -1)
 echo "$BATT_STATUS" | grep -q "smc charging disabled" && CHARGING_DISABLED=1 || CHARGING_DISABLED=0
 
 # ── Threshold comparisons via awk ─────────────────────────────────────────────

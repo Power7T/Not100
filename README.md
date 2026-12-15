@@ -68,7 +68,7 @@ curl -fsSL https://raw.githubusercontent.com/Power7T/Not100/main/install.sh | ba
 
 ## Offline Licensing &amp; Privacy
 * Zero analytics trackers.
-* Trial &amp; Pro `BGPRO-...` keys verify once against the licensing backend (`ES256` signature), store the signed token locally in **macOS Keychain**, and work offline afterward.
+* Trial &amp; Pro Gumroad (or `BGPRO-...`) keys verify once against the licensing backend (`ES256` signature), store the signed token locally in **macOS Keychain**, and work offline afterward.
 * Each lifetime key activates on **up to 3 Macs** and can be transferred anytime with **Deactivate Mac**.
 
 ## Credits

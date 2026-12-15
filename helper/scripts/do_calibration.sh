@@ -25,6 +25,41 @@ refresh_ui() {
     open -g "swiftbar://refreshplugin?name=battery" 2>/dev/null || true
 }
 
+# Detect supported SMC keys across Apple Silicon macOS versions
+[[ $(sudo -n /usr/local/bin/smc -k CHTE -r 2>/dev/null) =~ "no data" || -z $(sudo -n /usr/local/bin/smc -k CHTE -r 2>/dev/null) ]] && SMC_TAHOE=false || SMC_TAHOE=true
+[[ $(sudo -n /usr/local/bin/smc -k CH0B -r 2>/dev/null) =~ "no data" || -z $(sudo -n /usr/local/bin/smc -k CH0B -r 2>/dev/null) ]] && SMC_LEGACY=false || SMC_LEGACY=true
+[[ $(sudo -n /usr/local/bin/smc -k CHIE -r 2>/dev/null) =~ "no data" || -z $(sudo -n /usr/local/bin/smc -k CHIE -r 2>/dev/null) ]] && SMC_CHIE=false || SMC_CHIE=true
+[[ $(sudo -n /usr/local/bin/smc -k CH0J -r 2>/dev/null) =~ "no data" || $(sudo -n /usr/local/bin/smc -k CH0J -r 2>/dev/null) =~ "Error" || -z $(sudo -n /usr/local/bin/smc -k CH0J -r 2>/dev/null) ]] && SMC_CH0J=false || SMC_CH0J=true
+
+smc_enable_charging() {
+    if [ "$SMC_TAHOE" = "true" ]; then
+        sudo -n /usr/local/bin/smc -k CHTE -w 00000000 2>/dev/null || true
+    elif [ "$SMC_LEGACY" = "true" ]; then
+        sudo -n /usr/local/bin/smc -k CH0B -w 00 2>/dev/null || true
+        sudo -n /usr/local/bin/smc -k CH0C -w 00 2>/dev/null || true
+    fi
+}
+
+smc_enable_discharging() {
+    if [ "$SMC_CHIE" = "true" ]; then
+        sudo -n /usr/local/bin/smc -k CHIE -w 08 2>/dev/null || true
+    elif [ "$SMC_CH0J" = "true" ]; then
+        sudo -n /usr/local/bin/smc -k CH0J -w 01 2>/dev/null || true
+    else
+        sudo -n /usr/local/bin/smc -k CH0I -w 01 2>/dev/null || true
+    fi
+}
+
+smc_disable_discharging() {
+    if [ "$SMC_CHIE" = "true" ]; then
+        sudo -n /usr/local/bin/smc -k CHIE -w 00 2>/dev/null || true
+    elif [ "$SMC_CH0J" = "true" ]; then
+        sudo -n /usr/local/bin/smc -k CH0J -w 00 2>/dev/null || true
+    else
+        sudo -n /usr/local/bin/smc -k CH0I -w 00 2>/dev/null || true
+    fi
+}
+
 # Save current maintain setting so we can restore it after calibration
 SAVED_MAINTAIN=$(cat "$HOME/.battery/maintain.percentage" 2>/dev/null | tr -d '[:space:]')
 [ -z "$SAVED_MAINTAIN" ] && SAVED_MAINTAIN="55-60"
@@ -33,8 +68,8 @@ log "Saved current maintain setting: $SAVED_MAINTAIN"
 # ─── CLEANUP TRAP ─────────────────────────────────────────────────────────────
 cleanup() {
     log "! Calibration interrupted — restoring system"
-    sudo /usr/local/bin/smc -k CHIE -w 00 2>/dev/null
-    sudo /usr/local/bin/smc -k CHTE -w 00000000 2>/dev/null
+    smc_disable_discharging
+    smc_enable_charging
     # Remove PID BEFORE restoring maintain daemon so battery CLI doesn't report stale kill
     rm -f "$CALIB_PID_FILE"
     [ -n "$CAFF_PID" ] && kill "$CAFF_PID" 2>/dev/null
@@ -76,8 +111,8 @@ echo $$ > "$CALIB_PID_FILE"
 
 # Make sure charging is ENABLED before we start and clear stale temp-guard pause
 rm -f "$HOME/.battery/.temp_guard_paused"
-sudo /usr/local/bin/smc -k CHTE -w 00000000 2>/dev/null
-sudo /usr/local/bin/smc -k CHIE -w 00 2>/dev/null
+smc_enable_charging
+smc_disable_discharging
 sleep 1
 
 START_PCT=$(pmset -g batt 2>/dev/null | grep -oE '[0-9]+%' | head -1 | tr -d '%')
@@ -85,7 +120,7 @@ log "Battery at ${START_PCT}% — beginning discharge phase"
 
 # ─── Phase 1: Discharge to 15% ────────────────────────────────────────────────
 log "Phase 1/5: Discharging to 15% (from ${START_PCT}%)"
-sudo /usr/local/bin/smc -k CHIE -w 08 2>/dev/null
+smc_enable_discharging
 refresh_ui
 
 while true; do
@@ -99,14 +134,14 @@ while true; do
 done
 
 # Stop discharge
-sudo /usr/local/bin/smc -k CHIE -w 00 2>/dev/null
+smc_disable_discharging
 log "Phase 1/5: ✅ Reached 15% — discharge stopped"
 echo $$ > "$CALIB_PID_FILE"
 sleep 2
 
 # ─── Phase 2: Charge to 100% ──────────────────────────────────────────────────
 log "Phase 2/5: Charging to 100%"
-sudo /usr/local/bin/smc -k CHTE -w 00000000 2>/dev/null
+smc_enable_charging
 refresh_ui
 STALL_80_COUNT=0
 STALL_80_NOTIFIED=0
@@ -137,7 +172,7 @@ while true; do
         if [ "$PCT" -eq 80 ] && [ "$IS_CHARGING" != "Yes" ]; then
             STALL_80_COUNT=$((STALL_80_COUNT + 1))
             if [ "$STALL_80_COUNT" -ge 5 ]; then
-                sudo /usr/local/bin/smc -k CHTE -w 00000000 2>/dev/null
+                smc_enable_charging
                 log "Phase 2/5: ⚠️ Charging stalled at 80% (macOS Optimized Battery Charging may be pausing it)"
                 if [ "$STALL_80_NOTIFIED" -eq 0 ]; then
                     osascript -e 'display notification "Paused at 80% (macOS Optimized Battery Charging). Click Charge to Full Now in the battery menu or turn off Optimized Battery Charging." with title "⚠️ Battery Calibration" sound name "Basso"' 2>/dev/null
@@ -171,7 +206,7 @@ echo $$ > "$CALIB_PID_FILE"
 
 # ─── Phase 4: Discharge to 80% ───────────────────────────────────────────────
 log "Phase 4/5: Discharging to 80%"
-sudo /usr/local/bin/smc -k CHIE -w 08 2>/dev/null
+smc_enable_discharging
 refresh_ui
 
 while true; do
@@ -184,7 +219,7 @@ while true; do
     sleep 60
 done
 
-sudo /usr/local/bin/smc -k CHIE -w 00 2>/dev/null
+smc_disable_discharging
 log "Phase 4/5: ✅ Reached 80%"
 echo $$ > "$CALIB_PID_FILE"
 
@@ -218,7 +253,6 @@ kill $CAFF_PID 2>/dev/null
 log "=== ✅ Calibration complete! Next due: $NEXT ==="
 
 # Notify user
-osascript -e "display notification \"Battery calibration complete! Next due: $NEXT\" with title \"🔋 Calibration Done\" sound name \"Glass\"" 2>/dev/null
+osascript -e "display notification \"Battery calibration complete! Next due: $NEXT\" with title \"🔋 Calibration Done\" sound name \"Glass\"" 2>/dev/null || true
 
-# Refresh SwiftBar
-open -g "swiftbar://refreshplugin?name=battery" 2>/dev/null
+exit 0

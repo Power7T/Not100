@@ -37,11 +37,20 @@ for f in battery_watchdog.sh battery_temp_guard.sh battery_logger.sh battery_dis
 done
 
 cp "$SCRIPTS_SRC/stop_calibration.sh" "$CONFIG_DIR/swiftbar-plugins/.stop_calibration.sh"
-chmod +x "$CONFIG_DIR/swiftbar-plugins/.stop_calibration.sh"
+cp "$SCRIPTS_SRC/toggle_temp_guard.sh" "$CONFIG_DIR/swiftbar-plugins/.toggle_temp_guard.sh"
+cp "$SCRIPTS_SRC/toggle_adapter.sh" "$CONFIG_DIR/swiftbar-plugins/.toggle_adapter.sh"
+cp "$SCRIPTS_SRC/charge_action.sh" "$CONFIG_DIR/swiftbar-plugins/.charge_action.sh"
+cp "$SCRIPTS_SRC/calibration_progress.sh" "$CONFIG_DIR/swiftbar-plugins/.calibration_progress.sh"
+chmod +x \
+  "$CONFIG_DIR/swiftbar-plugins/.stop_calibration.sh" \
+  "$CONFIG_DIR/swiftbar-plugins/.toggle_temp_guard.sh" \
+  "$CONFIG_DIR/swiftbar-plugins/.toggle_adapter.sh" \
+  "$CONFIG_DIR/swiftbar-plugins/.charge_action.sh" \
+  "$CONFIG_DIR/swiftbar-plugins/.calibration_progress.sh"
 
-# Enable Heat Guard flag by default if not yet initialized
-if [ ! -f "$CONFIG_DIR/.temp_guard_enabled" ] && [ ! -f "$CONFIG_DIR/.temp_guard_disabled" ]; then
-  touch "$CONFIG_DIR/.temp_guard_enabled"
+# Default temp guard threshold to 35°C if missing (user enables Heat Guard in Not100 Pro / Trial)
+if [ ! -f "$CONFIG_DIR/.temp_guard_threshold" ]; then
+  echo "35" > "$CONFIG_DIR/.temp_guard_threshold"
 fi
 
 # Configure passwordless sudo for SMC keys used by Not100 / battery CLI
