@@ -15,7 +15,7 @@
 
 ## About This Repository
 
-**Not100** is a native SwiftUI &amp; IOKit macOS utility (`macOS 14+`, Apple Silicon). Following the same release structure as AlDente's public repo, this repository hosts:
+**Not100** is a native SwiftUI &amp; IOKit macOS utility (`macOS 14+`, Apple Silicon M1–M5). Following the same release structure as AlDente's public repo, this repository hosts:
 * **Compiled Releases:** Download `Not100-1.0.0.dmg` from [Releases](https://github.com/Power7T/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
 * **Open Helper Tools:** The AppleSMC wrapper &amp; shell automation daemons live in `helper/` and `install.sh`.
 * **Issues &amp; Discussions:** Bug reports, hardware feedback, and feature requests.
@@ -45,7 +45,7 @@
 
 ---
 
-## Installation (Apple Silicon · macOS 14+)
+## Installation (Apple Silicon M1–M5 · macOS 14+)
 
 ### 1. Install `Not100.app`
 Download [**`Not100-1.0.0.dmg`**](https://github.com/Power7T/Not100/releases/latest/download/Not100-1.0.0.dmg) and drag **`Not100.app`** to `/Applications`.
