@@ -64,6 +64,13 @@ curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/install.sh | 
 ```
 *(Prompts once for your administrator password to install `/usr/local/bin/battery`, `/usr/local/bin/smc`, LaunchAgents, and passwordless `sudoers` rules.)*
 
+### Clean Uninstall
+To completely remove Not100, re-enable normal macOS charging, and unload all helper LaunchAgents &amp; binaries:
+```bash
+curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/uninstall.sh | bash
+```
+*(If you activated a Pro license, click **Deactivate Mac** inside **Not100 → Settings** first to free your slot.)*
+
 ---
 
 ## Offline Licensing &amp; Privacy
