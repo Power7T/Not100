@@ -36,8 +36,8 @@
 | **Heat Guard Auto-Pause (&gt;= 35 °C) &amp; Threshold Control** | Status only | ✅ |
 | **Grid Outage Auto-Buffer** | Outage log | ✅ |
 | **Top-Up Auto-Resume &amp; Safe Discharge Floor** | — | ✅ |
-| **Time-Based Schedules &amp; Apple Shortcuts (`AppIntents`)** | — | ✅ |
-| **Top Energy Apps &amp; Background App Throttling (`PRIO_DARWIN_BG`)** | — | ✅ |
+| **Time-Based Schedules &amp; Apple Shortcuts** | — | ✅ |
+| **Top Energy Apps &amp; Background App Throttling** | — | ✅ |
 | **Guided Calibration &amp; MagSafe LED Control** | — | ✅ |
 | **Activation Limit** | Unlimited Free | **Up to 3 Macs** (transferable via Deactivate) |
 
@@ -68,7 +68,7 @@ curl -fsSL https://raw.githubusercontent.com/Power7T/Not100/main/install.sh | ba
 
 ## Offline Licensing &amp; Privacy
 * Zero analytics trackers.
-* Trial &amp; Pro Gumroad (or `BGPRO-...`) keys verify once against the licensing backend (`ES256` signature), store the signed token locally in **macOS Keychain**, and work offline afterward.
+* Trial &amp; Pro license keys verify once online and work offline afterward with zero telemetry.
 * Each lifetime key activates on **up to 3 Macs** and can be transferred anytime with **Deactivate Mac**.
 
 ## Credits
