@@ -4,7 +4,7 @@
   <p><strong>Stop cooking your plugged-in MacBook battery at 100%. Native AppleSMC limits, Heat Guard &amp; Outage Protection.</strong></p>
   <p>
     <a href="https://not100.pages.dev/"><strong>Website</strong></a> ·
-    <a href="https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.3.dmg"><strong>Download v1.2.3 (.dmg)</strong></a> ·
+    <a href="https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.4.dmg"><strong>Download v1.2.4 (.dmg)</strong></a> ·
     <a href="https://github.com/not100mac/Not100/issues"><strong>Report a Bug</strong></a>
   </p>
 </div>
@@ -16,7 +16,7 @@
 ## About This Repository
 
 **Not100** is a native SwiftUI &amp; IOKit macOS utility (`macOS 14+`, Apple Silicon M1–M5). Following the same release structure as AlDente's public repo, this repository hosts:
-* **Compiled Releases:** Download `Not100-1.2.3.dmg` from [Releases](https://github.com/not100mac/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
+* **Compiled Releases:** Download `Not100-1.2.4.dmg` from [Releases](https://github.com/not100mac/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
 * **Open Helper Tools:** The AppleSMC wrapper &amp; shell automation daemons live in `helper/` and `install.sh`.
 * **Issues &amp; Discussions:** Bug reports, hardware feedback, and feature requests.
 
@@ -54,9 +54,9 @@ Install via Homebrew (recommended — `--no-quarantine` avoids Gatekeeper prompt
 ```bash
 brew install --cask --no-quarantine not100mac/tap/not100
 ```
-Or download [**`Not100-1.2.3.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.3.dmg) and drag **`Not100.app`** into **`/Applications`** (choose **Replace** when updating).
+Or download [**`Not100-1.2.4.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.4.dmg) and drag **`Not100.app`** into **`/Applications`** (choose **Replace** when updating).
 
-Because `v1.2.3` is a direct community GitHub build without Apple's paid notarization stamp yet, browser downloads may trigger *"Apple could not verify Not100.app"* on first launch (click **Done** — **never** the blue *Move to Trash* button — then clear it in 5 seconds):
+Because `v1.2.4` is a direct community GitHub build without Apple's paid notarization stamp yet, browser downloads may trigger *"Apple could not verify Not100.app"* on first launch (click **Done** — **never** the blue *Move to Trash* button — then clear it in 5 seconds):
 * **GUI:** *System Settings → Privacy &amp; Security → Open Anyway*
 * **Terminal:**
   ```bash
