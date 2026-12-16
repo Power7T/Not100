@@ -48,7 +48,11 @@
 ## Installation (Apple Silicon M1–M5 · macOS 14+)
 
 ### 1. Install `Not100.app`
-Download [**`Not100-1.0.0.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.0.0.dmg) and drag **`Not100.app`** to `/Applications`.
+Install via Homebrew:
+```bash
+brew install --cask not100mac/tap/not100
+```
+Or download [**`Not100-1.0.0.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.0.0.dmg) and drag **`Not100.app`** to `/Applications`.
 
 Because `v1.0.0` is a direct community GitHub build without Apple's paid notarization stamp yet, macOS Gatekeeper may show *"unidentified developer"* on first launch. Clear it with either:
 * **GUI:** *System Settings → Privacy &amp; Security → Open Anyway*
