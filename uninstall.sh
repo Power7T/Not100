@@ -54,6 +54,7 @@ fi
 
 # 5. Remove local telemetry data, Keychain license cache, preferences, and app bundles
 rm -rf "$HOME/.battery"
+rm -rf "$HOME/Library/Application Support/app.not100.mac"
 rm -rf "$HOME/Applications/Not100.app" "/Applications/Not100.app"
 security delete-generic-password -s "com.chandan.BatteryGuard.licensing" >/dev/null 2>&1 || true
 defaults delete app.not100.mac >/dev/null 2>&1 || true
