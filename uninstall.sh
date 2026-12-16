@@ -47,9 +47,9 @@ launchctl bootout "gui/$UID_NUM" "$HOME/Library/LaunchAgents/battery.plist" >/de
 rm -f "$HOME/Library/LaunchAgents/battery.plist"
 
 # 4. Remove privileged helper binaries & sudoers rule (requires admin password once if still present)
-if [ -e /usr/local/bin/battery ] || [ -e /usr/local/bin/smc ] || [ -e /private/etc/sudoers.d/battery ]; then
-  echo "   Removing /usr/local/bin/battery, /usr/local/bin/smc, and /private/etc/sudoers.d/battery..."
-  sudo rm -f /usr/local/bin/battery /usr/local/bin/smc /private/etc/sudoers.d/battery
+if [ -e /usr/local/bin/battery ] || [ -e /usr/local/bin/smc ] || [ -e /private/etc/sudoers.d/battery ] || [ -e /private/etc/sudoers.d/battery_lowpower ]; then
+  echo "   Removing /usr/local/bin/battery, /usr/local/bin/smc, and battery sudoers rules..."
+  sudo rm -f /usr/local/bin/battery /usr/local/bin/smc /private/etc/sudoers.d/battery /private/etc/sudoers.d/battery_lowpower
 fi
 
 # 5. Remove local telemetry data, Keychain license cache, preferences, and app bundles
