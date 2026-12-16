@@ -19,14 +19,17 @@ if [ ! -f "$BIN_SRC/battery" ] || [ ! -f "$BIN_SRC/smc" ]; then
   exit 1
 fi
 
-echo "🔋 Installing Not100 helper tools..."
-echo "   (Administrator password required once for /usr/local/bin & /private/etc/sudoers.d/battery)"
+USER_SETUP_ONLY="${1:-}"
+if [ "$USER_SETUP_ONLY" != "--user-setup" ]; then
+  echo "🔋 Installing Not100 helper tools..."
+  echo "   (Administrator password required once for /usr/local/bin & /private/etc/sudoers.d/battery)"
 
-sudo mkdir -p /usr/local/bin /private/etc/sudoers.d
-sudo cp "$BIN_SRC/battery" /usr/local/bin/battery
-sudo cp "$BIN_SRC/smc" /usr/local/bin/smc
-sudo chmod 755 /usr/local/bin/battery /usr/local/bin/smc
-sudo chown root:wheel /usr/local/bin/battery /usr/local/bin/smc 2>/dev/null || true
+  sudo mkdir -p /usr/local/bin /private/etc/sudoers.d
+  sudo cp "$BIN_SRC/battery" /usr/local/bin/battery
+  sudo cp "$BIN_SRC/smc" /usr/local/bin/smc
+  sudo chmod 755 /usr/local/bin/battery /usr/local/bin/smc
+  sudo chown root:wheel /usr/local/bin/battery /usr/local/bin/smc 2>/dev/null || true
+fi
 
 CONFIG_DIR="$HOME/.battery"
 mkdir -p "$CONFIG_DIR/reports" "$CONFIG_DIR/swiftbar-plugins" "$HOME/Library/LaunchAgents"
@@ -54,7 +57,9 @@ if [ ! -f "$CONFIG_DIR/.temp_guard_threshold" ]; then
 fi
 
 # Configure passwordless sudo for SMC keys used by Not100 / battery CLI
-sudo /usr/local/bin/battery visudo
+if [ "$USER_SETUP_ONLY" != "--user-setup" ]; then
+  sudo /usr/local/bin/battery visudo
+fi
 
 # Write LaunchAgents using current user's $HOME
 cat > "$HOME/Library/LaunchAgents/com.battery.watchdog.plist" << PLIST

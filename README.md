@@ -4,7 +4,7 @@
   <p><strong>Stop cooking your plugged-in MacBook battery at 100%. Native AppleSMC limits, Heat Guard &amp; Outage Protection.</strong></p>
   <p>
     <a href="https://not100.pages.dev/"><strong>Website</strong></a> ·
-    <a href="https://github.com/not100mac/Not100/releases/latest/download/Not100-1.1.2.dmg"><strong>Download v1.1.2 (.dmg)</strong></a> ·
+    <a href="https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.0.dmg"><strong>Download v1.2.0 (.dmg)</strong></a> ·
     <a href="https://github.com/not100mac/Not100/issues"><strong>Report a Bug</strong></a>
   </p>
 </div>
@@ -16,7 +16,7 @@
 ## About This Repository
 
 **Not100** is a native SwiftUI &amp; IOKit macOS utility (`macOS 14+`, Apple Silicon M1–M5). Following the same release structure as AlDente's public repo, this repository hosts:
-* **Compiled Releases:** Download `Not100-1.1.2.dmg` from [Releases](https://github.com/not100mac/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
+* **Compiled Releases:** Download `Not100-1.2.0.dmg` from [Releases](https://github.com/not100mac/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
 * **Open Helper Tools:** The AppleSMC wrapper &amp; shell automation daemons live in `helper/` and `install.sh`.
 * **Issues &amp; Discussions:** Bug reports, hardware feedback, and feature requests.
 
@@ -31,14 +31,14 @@
 | **AppleSMC Charge Limit (40%–100%)** | ✅ | ✅ |
 | **Sailing Mode Hysteresis &amp; Watchdog Daemon** | ✅ | ✅ |
 | **One-Time Top Up to 100% &amp; Discharge** | ✅ | ✅ |
-| **Clamshell Keep-Awake Guard** | ✅ | ✅ |
+| **Clamshell &amp; Sleep/Wake Charge Guard** | ✅ | ✅ |
 | **Customizable Global Keyboard Shortcuts** | ✅ | ✅ |
-| **Live AC → System / Battery Wattage &amp; Health Telemetry** | ✅ | ✅ |
-| **Heat Guard Auto-Pause (&gt;= 35 °C) &amp; Threshold Control** | Status only | ✅ |
-| **Grid Outage Auto-Buffer** | Outage log | ✅ |
+| **Live AC → System Wattage, Charger Info &amp; Cell Health** | ✅ | ✅ |
+| **Heat Guard Auto-Pause (&gt;= 35 °C) &amp; Custom Alerts** | Status only | ✅ |
+| **Grid Outage Auto-Buffer &amp; Calibration Reminders** | Outage log | ✅ |
 | **Auto-Discharge on Target Drop &amp; Auto Low Power Mode** | — | ✅ |
 | **Top-Up Auto-Resume &amp; Safe Discharge Floor** | — | ✅ |
-| **Time-Based Schedules &amp; Apple Shortcuts** | — | ✅ |
+| **Editable Weekday Schedules &amp; Apple Shortcuts** | — | ✅ |
 | **Top Energy Apps &amp; Background App Throttling** | — | ✅ |
 | **Guided Calibration &amp; MagSafe LED Control** | — | ✅ |
 | **Activation Limit** | Unlimited Free | **Up to 3 Macs** (transferable via Deactivate) |
@@ -54,17 +54,17 @@ Install via Homebrew (recommended — `--no-quarantine` avoids Gatekeeper prompt
 ```bash
 brew install --cask --no-quarantine not100mac/tap/not100
 ```
-Or download [**`Not100-1.1.2.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.1.2.dmg) and drag **`Not100.app`** into **`/Applications`** (choose **Replace** when updating).
+Or download [**`Not100-1.2.0.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.0.dmg) and drag **`Not100.app`** into **`/Applications`** (choose **Replace** when updating).
 
-Because `v1.1.2` is a direct community GitHub build without Apple's paid notarization stamp yet, browser downloads may trigger *"Apple could not verify Not100.app"* on first launch. Clear it in 5 seconds with either:
+Because `v1.2.0` is a direct community GitHub build without Apple's paid notarization stamp yet, browser downloads may trigger *"Apple could not verify Not100.app"* on first launch. Clear it in 5 seconds with either:
 * **GUI:** *System Settings → Privacy &amp; Security → Open Anyway*
 * **Terminal:**
   ```bash
   xattr -r -d com.apple.quarantine /Applications/Not100.app
   ```
 
-### 2. Install the AppleSMC &amp; Watchdog Helper (one-time)
-Either click **Run Setup in Terminal** inside **Not100 → Dashboard → Settings &amp; Setup**, or run:
+### 2. Enable the AppleSMC &amp; Watchdog Helper (one-time)
+Click **Install Helper** inside **Not100 → Dashboard → Settings &amp; Setup** for a native one-click macOS administrator prompt (no Terminal needed), or inspect and run directly:
 ```bash
 curl -fsSL https://raw.githubusercontent.com/not100mac/Not100/main/install.sh | bash
 ```
