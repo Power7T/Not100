@@ -8,7 +8,7 @@ labels: bug
 **Mac & OS Details**
 - Mac model & chip (e.g. MacBook Pro M2):
 - macOS version:
-- Not100 version (e.g. v1.0.0):
+- Not100 version (e.g. v1.2.5):
 
 **What happened?**
 Describe what you expected vs what happened.
