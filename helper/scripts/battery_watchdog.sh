@@ -20,6 +20,25 @@ if [ -f "$LOG" ] && [ "$(stat -f%z "$LOG" 2>/dev/null || echo 0)" -gt 2000000 ];
     tail -n 1000 "$LOG" > "${LOG}.tmp" && mv "${LOG}.tmp" "$LOG"
 fi
 
+# Recover interrupted auto-discharge even if Not100 crashed/force-quit or pmset reports Battery Power
+AUTO_DISCH_FILE="$HOME/.battery/.auto_discharge_target"
+if [ -f "$AUTO_DISCH_FILE" ]; then
+    _AD_RAW=$(cat "$AUTO_DISCH_FILE" 2>/dev/null | tr -d '[:space:]')
+    _AD_STOP=$(echo "$_AD_RAW" | cut -d'|' -f1)
+    _AD_RESTORE=$(echo "$_AD_RAW" | cut -d'|' -f2)
+    [ -z "$_AD_STOP" ] && _AD_STOP=60
+    [ -z "$_AD_RESTORE" ] && _AD_RESTORE="$_AD_STOP"
+    _APP_RUNNING=0
+    pgrep -x Not100 >/dev/null 2>&1 && _APP_RUNNING=1
+    if [ "$_APP_RUNNING" -eq 0 ] || { [ -n "$PERCENT" ] && [ "$PERCENT" -le "$_AD_STOP" ]; } || { [ -n "$PERCENT" ] && [ "$PERCENT" -le 20 ]; }; then
+        echo "$(timestamp) - ⚠️  Recovering auto-discharge (app=${_APP_RUNNING}, pct=${PERCENT}%, target=${_AD_STOP}%) — restoring AC & maintain ${_AD_RESTORE}." >> "$LOG"
+        /usr/local/bin/battery adapter off >> "$LOG" 2>&1 || true
+        rm -f "$AUTO_DISCH_FILE"
+        /usr/local/bin/battery maintain "$_AD_RESTORE" >> "$LOG" 2>&1 || true
+        exit 0
+    fi
+fi
+
 # Only act when plugged in
 if [ "${ON_AC:-0}" -eq 0 ]; then exit 0; fi
 

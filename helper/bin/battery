@@ -435,17 +435,18 @@ if [[ "$action" == "visudo" ]]; then
 
 	# User to set folder ownership to is $setting if it is defined and $USER otherwise
 	if [[ -z "$setting" ]]; then
-		setting=$USER
+		setting="$USER"
 	fi
 
 	# Set visudo tempfile ownership to current user
 	log "Setting visudo file permissions to $setting"
-	sudo chown -R $setting $configfolder
+	sudo chown -R "$setting" "$configfolder"
 
 	# Write the visudo file to a tempfile
 	visudo_tmpfile="$configfolder/visudo.tmp"
-	sudo rm $visudo_tmpfile 2>/dev/null
-	echo -e "$visudoconfig" >$visudo_tmpfile
+	sudo rm -f "$visudo_tmpfile" 2>/dev/null
+	echo -e "$visudoconfig" >"$visudo_tmpfile"
+	sudo chown "$setting" "$visudo_tmpfile" 2>/dev/null || true
 
 	# If the visudo file is the same (no error, exit code 0), set the permissions just
 	if sudo cmp $visudo_file $visudo_tmpfile &>/dev/null; then
@@ -562,6 +563,14 @@ if [[ "$action" == "adapter" ]]; then
 	fi
 
 	log "Setting $action to $setting"
+
+	if [[ "$setting" == "off" ]] && [[ -f "$charge_pidfile" ]]; then
+		_chg_pid=$(cat "$charge_pidfile" 2>/dev/null | tr -d '[:space:]')
+		if [[ -n "$_chg_pid" ]]; then
+			kill "$_chg_pid" 2>/dev/null || true
+		fi
+		rm -f "$charge_pidfile"
+	fi
 
 	# Disable running daemon
 	$battery_binary maintain stop
