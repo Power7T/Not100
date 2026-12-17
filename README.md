@@ -4,7 +4,7 @@
   <p><strong>Stop cooking your plugged-in MacBook battery at 100%. Native AppleSMC limits, Heat Guard &amp; Outage Protection.</strong></p>
   <p>
     <a href="https://not100.pages.dev/"><strong>Website</strong></a> ·
-    <a href="https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.7.dmg"><strong>Download v1.2.7 (.dmg)</strong></a> ·
+    <a href="https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.8.dmg"><strong>Download v1.2.8 (.dmg)</strong></a> ·
     <a href="https://github.com/not100mac/Not100/issues"><strong>Report a Bug</strong></a>
   </p>
 </div>
@@ -16,7 +16,7 @@
 ## About This Repository
 
 **Not100** is a native SwiftUI &amp; IOKit macOS utility (`macOS 14+`, Apple Silicon M1–M5). Following the same release structure as AlDente's public repo, this repository hosts:
-* **Compiled Releases:** Download `Not100-1.2.7.dmg` from [Releases](https://github.com/not100mac/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
+* **Compiled Releases:** Download `Not100-1.2.8.dmg` from [Releases](https://github.com/not100mac/Not100/releases) or [not100.pages.dev](https://not100.pages.dev/).
 * **Open Helper Tools:** The AppleSMC wrapper &amp; shell automation daemons live in `helper/` and `install.sh`.
 * **Issues &amp; Discussions:** Bug reports, hardware feedback, and feature requests.
 
@@ -28,19 +28,17 @@
 
 | Capability | Free | Pro (7-Day Free Trial / Lifetime) |
 | :--- | :---: | :---: |
-| **AppleSMC Charge Limit (40%–100%)** | ✅ | ✅ |
-| **Sailing Mode Hysteresis &amp; Watchdog Daemon** | ✅ | ✅ |
-| **One-Time Top Up to 100% &amp; Discharge** | ✅ | ✅ |
-| **Clamshell &amp; Sleep/Wake Charge Guard** | ✅ | ✅ |
-| **Customizable Global Keyboard Shortcuts** | ✅ | ✅ |
-| **Live AC → System Wattage, Charger Info &amp; Cell Health** | ✅ | ✅ |
-| **Heat Guard Auto-Pause (&gt;= 35 °C) &amp; Custom Alerts** | Status only | ✅ |
-| **Grid Outage Auto-Buffer &amp; Calibration Reminders** | Outage log | ✅ |
-| **Auto-Discharge on Target Drop &amp; Auto Low Power Mode** | — | ✅ |
-| **Top-Up Auto-Resume &amp; Safe Discharge Floor** | — | ✅ |
-| **Editable Weekday Schedules &amp; Apple Shortcuts** | — | ✅ |
-| **Top Energy Apps &amp; Background App Throttling** | — | ✅ |
-| **Guided Calibration &amp; MagSafe LED Control** | — | ✅ |
+| **AppleSMC Charge Limit (40%–100%) &amp; Watchdog Daemon** | ✅ | ✅ |
+| **Health %, Cycle Count, Temp &amp; Outage Counter Readouts** | ✅ | ✅ |
+| **Custom Sailing (0/3/5%), Top-Up to 100% &amp; Auto-Resume** | 5% default | ✅ |
+| **Run on Battery, One-Time Discharge &amp; Auto-Discharge** | — | ✅ |
+| **Live 3-Way Wattage Flow &amp; Custom Menu Bar Styles** | `% Only` | ✅ |
+| **Clamshell Keep-Awake &amp; Sleep/Wake Charge Guard** | — | ✅ |
+| **Customizable Global Hotkeys &amp; Apple Shortcuts** | — | ✅ |
+| **Heat Guard Auto-Pause (&gt;= 35 °C) &amp; Custom Alerts** | Temp only | ✅ |
+| **Grid Outage Auto-Buffer &amp; Auto Low Power Mode** | Outage log | ✅ |
+| **Editable Weekday Schedules &amp; Calibration Reminders** | — | ✅ |
+| **Top Energy Apps Throttler, Guided Calibration &amp; MagSafe LED** | — | ✅ |
 | **Activation Limit** | Unlimited Free | **Up to 3 Macs** (transferable via Deactivate) |
 
 *Start a **7-day Pro Trial (no email required)** directly inside **Not100 → Dashboard → Settings**, or **[Buy Pro Lifetime ($15 · Up to 3 Macs) on Gumroad](https://manalimanjare.gumroad.com/l/not100)**.*
@@ -54,9 +52,9 @@ Install via Homebrew (recommended — `--no-quarantine` avoids Gatekeeper prompt
 ```bash
 brew install --cask --no-quarantine not100mac/tap/not100
 ```
-Or download [**`Not100-1.2.7.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.7.dmg) and drag **`Not100.app`** into **`/Applications`** (choose **Replace** when updating).
+Or download [**`Not100-1.2.8.dmg`**](https://github.com/not100mac/Not100/releases/latest/download/Not100-1.2.8.dmg) and drag **`Not100.app`** into **`/Applications`** (choose **Replace** when updating).
 
-Because `v1.2.7` is a direct community GitHub build without Apple's paid notarization stamp yet, browser downloads may trigger *"Apple could not verify Not100.app"* on first launch (click **Done** — **never** the blue *Move to Trash* button — then clear it in 5 seconds):
+Because `v1.2.8` is a direct community GitHub build without Apple's paid notarization stamp yet, browser downloads may trigger *"Apple could not verify Not100.app"* on first launch (click **Done** — **never** the blue *Move to Trash* button — then clear it in 5 seconds):
 * **GUI:** *System Settings → Privacy &amp; Security → Open Anyway*
 * **Terminal:**
   ```bash
